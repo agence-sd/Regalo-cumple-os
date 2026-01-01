@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KAMINY: BIRTHDAY PROTOCOL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #050505; --neon: #4d82ff; --purple: #b026ff; --text: #e0e0e0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Share Tech Mono', monospace; margin: 0; overflow-x: hidden; text-align: center; }
+        .container { width: 95%; max-width: 600px; margin: 20px auto; background: rgba(10, 15, 25, 0.95); border: 1px solid var(--neon); padding: 20px; border-radius: 8px; box-shadow: 0 0 20px rgba(77, 130, 255, 0.2); }
+        h1 { font-family: 'Cinzel', serif; color: var(--neon); font-size: 1.6rem; margin-bottom: 10px; }
+        h2 { color: var(--purple); font-size: 1.2rem; border-bottom: 1px solid #333; padding-bottom: 5px; }
+        p { font-size: 0.95rem; line-height: 1.4; }
+        .btn-action { background: #001a33; border: 1px solid var(--neon); color: #fff; padding: 12px 20px; width: 100%; cursor: pointer; margin-top: 15px; font-family: inherit; letter-spacing: 2px; text-transform: uppercase; }
+        .btn-action:hover { background: var(--neon); color: #000; }
+        .hidden { display: none !important; }
+        .game-scene { position: relative; width: 100%; border: 1px solid #333; margin: 15px 0; line-height: 0; background: #000; }
+        .scene-img { width: 100%; height: auto; display: block; }
+        .hotspot { position: absolute; z-index: 10; cursor: pointer; }
+        input, select { background: #000; border: 1px solid #444; color: var(--neon); padding: 10px; width: 90%; margin: 10px 0; font-family: inherit; font-size: 1rem; text-align: center; }
+        
+        /* Puzzle Nivel 5 */
+        #puzzle-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 100%; aspect-ratio: 1/1; margin: 15px 0; background: #222; }
+        .piece { background-image: url('dibujo.jpg'); background-size: 300% 300%; cursor: pointer; border: 1px solid rgba(255,255,255,0.05); transition: 0.2s; }
+        .selected { outline: 3px solid #fff; z-index: 20; transform: scale(0.95); box-shadow: 0 0 15px #fff; }
+        
+        .fade-in { animation: fadeIn 0.6s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #room-log { color: var(--neon); font-style: italic; min-height: 1.2rem; margin-top: 10px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<div class="container fade-in">
+    <section id="lvl-0">
+        <h1>MI PRINCESA</h1>
+        <p>¡Feliz Cumpleaños, mi pequeña Turrón! 💙</p>
+        <p>He bloqueado el acceso a tu regalo bajo un protocolo de seguridad. Debes avanzar para desbloquear tu premio.</p>
+        <button class="btn-action" onclick="go(1)">INICIAR DESAFÍO</button>
+    </section>
+
+    <section id="lvl-1" class="hidden">
+        <h2>01: AGUDEZA VISUAL</h2>
+        <p>Encuentra al perro infiltrado en la multitud.</p>
+        <div class="game-scene">
+            <img src="busqueda.jpg" class="scene-img">
+            <div class="hotspot" style="top:73.5%; left:47.5%; width:7%; height:7%;" onclick="go(2)"></div>
+        </div>
+    </section>
+
+    <section id="lvl-2" class="hidden">
+        <h2>02: CRIPTOGRAFÍA</h2>
+        <p>Cifrado César (+16):</p>
+        <div style="background:#111; padding:10px; color:var(--neon); letter-spacing:4px; margin:10px 0; font-weight:bold;">IQBSXS QQFQ</div>
+        <input type="text" id="ans-2" placeholder="Tu moneda favorita...">
+        <button class="btn-action" onclick="check2()">VALIDAR</button>
+    </section>
+
+    <section id="lvl-3" class="hidden">
+        <h2>03: MATRIZ LÓGICA</h2>
+        <div style="text-align:left; font-size:0.8rem; background:rgba(0,0,0,0.6); padding:12px; border-left:2px solid var(--purple); margin-bottom:15px;">
+            • Viajera come Cheesecake.<br>
+            • Violet dibuja y no consume nada.<br>
+            • Quien come Salchipapas está Jugando.<br>
+            • Naruto toma un Batido.<br>
+            • Robin está entre Menta/Dormir o Salchipapa/Jugar.
+        </div>
+        <select id="s3-1"><option value="x">¿Quién está JUGANDO?</option><option value="robin">Robin</option><option value="naruto">Naruto</option></select>
+        <select id="s3-2"><option value="x">¿Quién está DURMIENDO?</option><option value="violet">Violet</option><option value="robin">Robin</option></select>
+        <button class="btn-action" onclick="check3()">ACCEDER</button>
+    </section>
+
+    <section id="lvl-4" class="hidden">
+        <h2>04: REBUS</h2>
+        <p style="font-size:2.5rem; margin:15px 0;">📏 + ½ + ❤️</p>
+        <input type="text" id="ans-4" placeholder="Escribe el apodo completo">
+        <button class="btn-action" onclick="check4()">IDENTIFICAR</button>
+    </section>
+
+    <section id="lvl-5" class="hidden">
+        <h2>05: RECONSTRUCCIÓN</h2>
+        <p>Ordena las piezas para restaurar el recuerdo.</p>
+        <div id="puzzle-board"></div>
+        <button id="btn-puz" class="btn-action hidden" onclick="go(6)">RECUERDO RESTAURADO</button>
+    </section>
+
+    <section id="lvl-6" class="hidden">
+        <h2>06: PUNTO DE EXTRACCIÓN</h2>
+        <div class="game-scene">
+            <img src="habitacion.jpg" class="scene-img">
+            <div class="hotspot" style="top:20%; left:55%; width:35%; height:30%;" onclick="msg('Nuestras sábanas serán de Spiderman')"></div>
+            <div class="hotspot" style="top:65%; left:5%; width:15%; height:15%;" onclick="msg('No hay secretos entre nosotros')"></div>
+            <div class="hotspot" style="top:85%; left:42%; width:15%; height:10%;" onclick="msg('Manga: SIEMPRE...')"></div>
+            <div class="hotspot" style="top:70%; left:44%; width:10%; height:10%;" onclick="msg('Gato: ...JUNTOS')"></div>
+            <div class="hotspot" style="top:65%; left:65%; width:20%; height:15%;" onclick="playA()"></div>
+        </div>
+        <p id="room-log">Toca los objetos para investigar...</p>
+        <input type="text" id="ans-6" placeholder="Código final">
+        <button class="btn-action" onclick="check6()">DESBLOQUEAR PREMIO</button>
+        <audio id="player" src="audio.mp3"></audio>
+    </section>
+
+    <section id="lvl-end" class="hidden">
+        <h1 style="font-size: 2.2rem;">¡ACCESO CONCEDIDO!</h1>
+        <p style="font-size: 1.2rem; color: var(--neon);">Lo lograste, mi amor.</p>
+        <div style="border: 2px dashed var(--purple); padding: 25px; margin: 25px 0; background: rgba(176, 38, 255, 0.1);">
+            <p style="font-size: 1.5rem; margin: 0; font-weight: bold;">VEN A PEDIRME TU PREMIO</p>
+        </div>
+        <p>Te amo muchísimo. ¡Feliz día!</p>
+    </section>
+</div>
+
+<script>
+    function go(n) {
+        document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+        const target = n === 'end' ? 'lvl-end' : 'lvl-' + n;
+        document.getElementById(target).classList.remove('hidden');
+        if(n === 5) initPuz();
+    }
+
+    function check2() { if(document.getElementById('ans-2').value.toLowerCase().includes('salchipapa')) go(3); }
+    
+    function check3() {
+        if(document.getElementById('s3-1').value === 'robin' && document.getElementById('s3-2').value === 'robin') go(4);
+    }
+
+    function check4() {
+        let v = document.getElementById('ans-4').value.toLowerCase();
+        if(v.includes('metro') && v.includes('amor')) go(5);
+    }
+
+    let sel = null;
+    function initPuz() {
+        const b = document.getElementById('puzzle-board');
+        b.innerHTML = '';
+        let idxs = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5);
+        idxs.forEach((id, i) => {
+            let p = document.createElement('div');
+            p.className = 'piece';
+            p.dataset.current = i;
+            p.dataset.correct = id;
+            p.style.backgroundPosition = `${(id%3)*50}% ${Math.floor(id/3)*50}%`;
+            p.onclick = () => {
+                if(!sel) { sel = p; p.classList.add('selected'); }
+                else {
+                    let tPos = p.style.backgroundPosition;
+                    let tCorr = p.dataset.correct;
+                    p.style.backgroundPosition = sel.style.backgroundPosition;
+                    p.dataset.correct = sel.dataset.correct;
+                    sel.style.backgroundPosition = tPos;
+                    sel.dataset.correct = tCorr;
+                    sel.classList.remove('selected'); sel = null;
+                    checkWin();
+                }
+            };
+            b.appendChild(p);
+        });
+    }
+
+    function checkWin() {
+        let ps = document.querySelectorAll('.piece');
+        let win = true;
+        ps.forEach((p, i) => { if(parseInt(p.dataset.correct) !== i) win = false; });
+        if(win) document.getElementById('btn-puz').classList.remove('hidden');
+    }
+
+    function msg(t) { document.getElementById('room-log').innerText = t; }
+    let aDone = false;
+    function playA() { 
+        let a = document.getElementById('player');
+        msg("Escuchando mensaje...");
+        a.play().catch(() => msg("Error: Toca de nuevo para reproducir"));
+        a.onended = () => { aDone = true; msg("✅ Mensaje finalizado."); };
+    }
+
+    function check6() {
+        let v = document.getElementById('ans-6').value.toLowerCase();
+        if(v.includes('siempre juntos') && aDone) go('end');
+        else if(!aDone) msg("Primero debes escuchar el audio.");
+    }
+</script>
+</body>
+</html>
