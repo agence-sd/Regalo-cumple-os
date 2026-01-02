@@ -13,13 +13,13 @@
             --cute-blue: #8be0ff;
             --cute-purple: #c77dff;
             --text-light: #fcecec;
-            --glass: rgba(30, 30, 50, 0.85);
+            --glass: rgba(30, 30, 50, 0.90);
         }
 
         body {
             background-color: var(--bg-deep);
             color: var(--text-light);
-            font-family: 'Quicksand', sans-serif; /* Fuente muy legible y redondita */
+            font-family: 'Quicksand', sans-serif;
             margin: 0;
             overflow-x: hidden;
             display: flex;
@@ -29,7 +29,7 @@
             background-image: radial-gradient(circle at 50% 50%, #2a2a4e 0%, #1a1a2e 100%);
         }
 
-        /* Fondo Animado (Luces suaves) */
+        /* Fondo Animado */
         .background-anim {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -49,19 +49,19 @@
             50% { transform: translate(20px, -30px) scale(1.2); }
         }
 
-        /* Contenedor Principal Estilo "Burbuja" */
+        /* Contenedor Principal */
         .container {
             width: 90%;
             max-width: 500px;
             margin: 30px auto;
             background: var(--glass);
-            /* Bordes MUY redondos */
             border-radius: 35px;
             border: 3px solid var(--cute-pink);
             padding: 30px;
             box-shadow: 0 10px 30px rgba(255, 143, 171, 0.3);
             backdrop-filter: blur(8px);
             text-align: center;
+            transition: all 0.3s ease;
         }
 
         h1 {
@@ -94,7 +94,7 @@
         p { line-height: 1.6; font-size: 1.05rem; font-weight: 500; }
         b { color: var(--cute-pink); }
 
-        /* Inputs y Botones "Burbuja" */
+        /* Inputs y Botones */
         input, select {
             background: rgba(255,255,255,0.1);
             border: 2px solid var(--cute-blue);
@@ -107,7 +107,7 @@
             font-size: 1.1rem;
             text-align: center;
             outline: none;
-            border-radius: 30px; /* Input redondo */
+            border-radius: 30px;
             transition: 0.3s;
         }
         
@@ -124,7 +124,7 @@
             letter-spacing: 1px;
             transition: transform 0.2s, box-shadow 0.2s;
             width: 100%;
-            border-radius: 50px; /* Botón super redondo */
+            border-radius: 50px;
             margin-top: 15px;
             box-shadow: 0 6px 20px rgba(199, 125, 255, 0.4);
             text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
@@ -134,28 +134,26 @@
             transform: translateY(-3px) scale(1.02);
             box-shadow: 0 10px 25px rgba(255, 143, 171, 0.6);
         }
-        
-        .btn-action:active { transform: translateY(1px); }
 
         /* Utilidades */
         .hidden { display: none !important; }
         .fade-in { animation: fadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
 
-        /* Área de Juego (Imágenes) */
+        /* Área de Juego */
         .game-scene {
             position: relative;
             width: 100%;
             border: 4px solid var(--cute-blue);
             margin: 20px 0;
             line-height: 0;
-            border-radius: 25px; /* Imagen redondeada */
+            border-radius: 25px;
             overflow: hidden;
             box-shadow: 0 8px 20px rgba(0,0,0,0.3);
         }
         .scene-img { width: 100%; height: auto; display: block; }
         
-        /* Toast Notification (Mensajes de error lindos) */
+        /* Toast Notification */
         #toast {
             position: fixed;
             bottom: 40px; left: 50%;
@@ -180,7 +178,7 @@
         #puzzle-container { position: relative; width: 95%; max-width: 400px; margin: 0 auto; }
         #puzzle-board { 
             display: grid; 
-            grid-template-columns: repeat(4, 1fr); /* 4 columnas */
+            grid-template-columns: repeat(4, 1fr); 
             gap: 2px; 
             width: 100%; 
             aspect-ratio: 1/1; 
@@ -191,8 +189,7 @@
         }
         .piece { 
             background-image: url('dibujo.jpg'); 
-            /* Para 4x4, el tamaño debe ser 400% */
-            background-size: 400% 400%; 
+            background-size: 400% 400%; /* 4x4 grid */
             cursor: pointer; 
             transition: transform 0.2s, box-shadow 0.2s;
             border-radius: 4px;
@@ -203,14 +200,6 @@
             box-shadow: 0 0 15px #fff; 
             border: 3px solid var(--cute-blue);
         }
-        .hint-btn {
-            background: rgba(255,255,255,0.1); 
-            border: 2px solid var(--cute-pink); color: var(--cute-pink);
-            font-family: 'Quicksand', sans-serif; font-weight: 700;
-            font-size: 0.9rem; margin-top: 10px; cursor: pointer; padding: 8px 20px;
-            border-radius: 30px;
-        }
-        .hint-btn:active { background: var(--cute-pink); color: white; }
 
         /* --- Level Specifics --- */
         .cipher-box {
@@ -232,11 +221,10 @@
             border-radius: 20px; text-align: left; font-size: 0.95rem;
             border-left: 4px solid var(--cute-purple);
         }
-        .logic-card b { color: var(--cute-blue); }
 
         .rebus { font-size: 3rem; margin: 20px 0; filter: drop-shadow(0 0 5px var(--cute-pink)); }
 
-        /* Audio Visualizer Adorable */
+        /* Audio Visualizer */
         .audio-control-panel {
             display: flex; flex-direction: column; align-items: center;
             margin-top: 15px;
@@ -264,15 +252,15 @@
     
     <section id="lvl-0">
         <h1>MI PRINCESA</h1>
-        <div class="subtitle">Feliz Cumpleaños, My Turrón 💖</div>
-        <p>He guardado tu regalo en una caja fuerte digital muy especial. Solo la chica más lista, linda y fan del misterio puede abrirla.</p>
+        <div class="subtitle">Feliz Cumpleaños, Turrón 💖</div>
+        <p>He guardado tu regalo en una caja fuerte digital. Solo la chica más lista, guapa y fan del misterio puede abrirla.</p>
         <p>¿Estás lista para el reto, <b>Kaminy</b>?</p>
         <button class="btn-action" onclick="go(1)">¡SÍ, EMPEZAR MISIÓN! ✨</button>
     </section>
 
     <section id="lvl-1" class="hidden">
         <h2>NV 01: OJITO DE ÁGUILA</h2>
-        <p>Hay un invitado indeseado en esta fiesta. ¡Encuéntralo!</p>
+        <p>Hay un perrito infiltrado en esta fiesta de gatos. ¡Encuéntralo!</p>
         <div class="game-scene" id="scene-1" style="cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23ff8fab"/></svg>') 12 12, auto;">
             <img src="busqueda.jpg" class="scene-img">
             <div style="position:absolute; top:73.5%; left:47.5%; width:7%; height:7%; cursor:pointer;" onclick="go(2)"></div>
@@ -282,31 +270,31 @@
 
     <section id="lvl-2" class="hidden">
         <h2>NV 02: CÓDIGO SECRETO</h2>
-        <p>Usa el <b>Cifrado César (+16)</b> para descubrir el codigo.</p>
+        <p>Usa el <b>Cifrado César (+16)</b> para descubrir una de tus comidas favoritas.</p>
         
         <div class="cipher-box">IQBSXS FQFQ</div>
         
-        <input type="text" id="ans-2" placeholder="Escribe la palabra aquí...">
+        <input type="text" id="ans-2" placeholder="Escribe la comida aquí...">
         <button class="btn-action" onclick="check2()">VALIDAR 🍟</button>
     </section>
 
     <section id="lvl-3" class="hidden">
         <h2>NV 03: LA CENA MISTERIOSA</h2>
-        <p>Tus personajes favoritos están cenando, pero ¡se han mezclado los platos! Usa las pistas:</p>
+        <p>Tus personajes favoritos están cenando, pero se han mezclado los platos:</p>
         
         <div class="logic-card">
-            🌸 <b>Tomie</b> es elegante y oscura, jamás comería comida rápida grasienta.<br>
-            🍜 <b>Naruto</b> necesita mucha energía para ser Hokage, ¡le encanta la comida frita!<br>
-            ✉️ <b>Violet Evergarden</b> prefiere algo dulce y delicado después de escribir cartas.
+            🌸 <b>Tomie</b> es elegante y oscura, jamás comería comida rápida.<br>
+            🍜 <b>Naruto</b> necesita energía y le encanta la comida frita o ramen.<br>
+            ✉️ <b>Violet Evergarden</b> prefiere algo dulce y delicado.
         </div>
 
-        <p style="color:var(--cute-pink); font-weight:bold;">¿Qué plato se está comiendo VIOLET?</p>
+        <p style="color:var(--cute-pink); font-weight:bold;">¿Qué plato se come VIOLET?</p>
         
         <select id="s3-answer">
             <option value="x">-- Elige el plato correcto --</option>
-            <option value="salchipapa">Unas Salchipapas</option>
-            <option value="tomie_food">Algo y raro</option>
-            <option value="cheesecake">Un Cheesecake</option>
+            <option value="salchipapa">Unas Salchipapas gigantes</option>
+            <option value="tomie_food">Algo "sobrenatural" y raro</option>
+            <option value="cheesecake">Un Cheesecake delicado</option>
         </select>
         
         <button class="btn-action" onclick="check3()">CONFIRMAR PLATO 🍰</button>
@@ -314,7 +302,7 @@
 
     <section id="lvl-4" class="hidden">
         <h2>NV 04: JEROGLÍFICO DE AMOR</h2>
-        <p>Seguro sabes que es esto, te lo dicho un par de veces</p>
+        <p>Este es uno de mis apodos favoritos para ti. ¿Cuál es?</p>
         <div class="rebus">📏 + ½ + ❤️</div>
         <input type="text" id="ans-4" placeholder="Escríbelo completito...">
         <button class="btn-action" onclick="check4()">¡LO TENGO! 💡</button>
@@ -322,30 +310,29 @@
 
     <section id="lvl-5" class="hidden">
         <h2>NV 05: RECUERDO ROTO</h2>
-        <p>¡Oh no! Este recuerdo se rompió en <b>16 pedazos</b>. Ordénalo para poder avanzar.</p>
+        <p>¡Oh no! Este recuerdo se rompió en <b>16 pedazos</b>. Toca dos piezas para intercambiarlas y ordenarlo.</p>
         <div id="puzzle-container">
             <div id="puzzle-board"></div>
-            <button class="hint-btn" onmousedown="showHint()" onmouseup="hideHint()" ontouchstart="showHint()" ontouchend="hideHint()">👁️ Mantén para ver la imagen (Ayuda)</button>
-        </div>
+            </div>
         <button id="btn-puz" class="btn-action hidden fade-in" onclick="go(6)">¡RESTAURADO! SIGUIENTE NIVEL ➡️</button>
     </section>
 
     <section id="lvl-6" class="hidden">
         <h2>NV 06: LA HABITACIÓN PISTA</h2>
-        <p>La clave final está escondida en esta habitación desordenada. <b>Toca los objetos</b> hasta encontrar dónde está.</p>
+        <p>La clave final está en un audio en esta habitación. <b>Toca los objetos</b> para encontrarlo.</p>
         
         <div class="game-scene">
             <img src="habitacion.jpg" class="scene-img">
             
             <div style="position:absolute; top:65%; left:65%; width:20%; height:15%; cursor:pointer;" onclick="playAudio()"></div>
 
-            <div style="position:absolute; top:70%; left:44%; width:10%; height:10%; cursor:pointer;" onclick="showToast('🐱: Miau. (Traducción: Humana, mi plato está vacío. Dame atún).')"></div> 
+            <div style="position:absolute; top:70%; left:44%; width:10%; height:10%; cursor:pointer;" onclick="showToast('🐱: Miau. (Ignora el audio, dame atún).')"></div> 
             
-            <div style="position:absolute; top:85%; left:42%; width:15%; height:10%; cursor:pointer;" onclick="showToast('📚 Aquí está toda tu colección de Junji Ito y mangas de misterio. ¡Cuidado, muerden!')"></div> 
+            <div style="position:absolute; top:85%; left:42%; width:15%; height:10%; cursor:pointer;" onclick="showToast('📚 Colección de Junji Ito. ¡Cuidado, muerden!')"></div> 
             
-            <div style="position:absolute; top:20%; left:55%; width:35%; height:30%; cursor:pointer;" onclick="showToast('🛏️ El lugar perfecto para jugar Genshin Impact y darnos mimos')"></div> 
+            <div style="position:absolute; top:20%; left:55%; width:35%; height:30%; cursor:pointer;" onclick="showToast('🛏️ Zona de Genshin Impact y mimos.')"></div> 
             
-            <div style="position:absolute; top:10%; left:5%; width:25%; height:40%; cursor:pointer;" onclick="showToast('Tantas series de DC y mangas... eres mi pequeña imaginadora 💙')"></div> 
+            <div style="position:absolute; top:10%; left:5%; width:25%; height:40%; cursor:pointer;" onclick="showToast('DC Comics y mangas... mi pequeña friki 💙')"></div> 
 
         </div>
 
@@ -353,12 +340,12 @@
             <div id="audio-viz">
                 <div class="wave"></div><div class="wave"></div><div class="wave"></div>
             </div>
-            <p id="room-log" style="font-size: 0.9rem; color: var(--cute-blue); margin: 5px 0; min-height: 25px;">Busca dónde está la pista...</p>
+            <p id="room-log" style="font-size: 0.9rem; color: var(--cute-blue); margin: 5px 0; min-height: 25px;">Busca dónde reproducir el sonido...</p>
         </div>
         
         <audio id="player" src="audio.mp3"></audio>
         
-        <input type="text" id="ans-6" placeholder="¿Cuál es la frase clave?">
+        <input type="text" id="ans-6" placeholder="¿Cuál es la frase clave del audio?">
         <button class="btn-action" onclick="check6()">ABRIR REGALO FINAL 🎁</button>
     </section>
 
@@ -371,7 +358,7 @@
             <p style="margin-top:10px; font-size: 1.1rem;">(Ven corriendo a pedírmelo y dame un beso)</p>
         </div>
         
-        <p>Eres mi misterio favorito, mi pequeña niña y la dueña de mi corazón.</p>
+        <p>Eres mi misterio favorito, mi pequeña Turrón y la dueña de mi corazón.</p>
         <p style="font-size: 1.3rem; font-weight: bold; color: var(--cute-blue);">TE AMO INFINITO, MON LUCIOLE 💙✨</p>
     </section>
 </div>
@@ -379,7 +366,7 @@
 <div id="toast">Mensaje aquí</div>
 
 <script>
-    /* --- Fondo Animado de Partículas Suaves --- */
+    /* --- Fondo Animado --- */
     function initParticles() {
         const bg = document.getElementById('bg-anim');
         const colors = ['#ff8fab', '#8be0ff', '#c77dff'];
@@ -399,7 +386,7 @@
     }
     initParticles();
 
-    /* --- Navegación y Utilidades --- */
+    /* --- Navegación --- */
     function go(n) {
         document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
         const target = n === 'end' ? 'lvl-end' : 'lvl-' + n;
@@ -419,22 +406,22 @@
         toastTimeout = setTimeout(() => { t.classList.remove('show'); }, 3500);
     }
 
-    /* --- Nivel 1: Errores Cute --- */
+    /* --- Nivel 1 --- */
     document.getElementById('scene-1').addEventListener('click', function(e) {
         if(e.target === this || e.target.classList.contains('scene-img')) {
             const errors = [
                 "¡Ay! Ese es solo un gatito adorable 🐱",
                 "Frío, frío... como el hielo 🧊",
-                "Nop, ese gatito es inocente.",
+                "Nop, ese michi es inocente.",
                 "Sigue buscando, mi pequeña detective 🕵️‍♀️",
-                "¡Casi! Pero ese no.",
+                "¡Casi! Pero ese no ladra.",
                 "Inténtalo de nuevo, baby 💖"
             ];
             showToast(errors[Math.floor(Math.random() * errors.length)]);
         }
     });
 
-    /* --- Nivel 2: Cifrado --- */
+    /* --- Nivel 2 --- */
     function check2() { 
         let ans = document.getElementById('ans-2').value.toLowerCase().trim();
         if(ans.includes('salchipapa')) {
@@ -445,14 +432,14 @@
         }
     }
     
-    /* --- Nivel 3: Lógica --- */
+    /* --- Nivel 3 --- */
     function check3() {
         let val = document.getElementById('s3-answer').value;
         if(val === 'cheesecake') {
-            showToast("¡Exacto! Violet es muy dulce, como tú. 🌸");
+            showToast("¡Exacto! Violet es muy dulce. 🌸");
             setTimeout(() => go(4), 1500);
         } else if (val === 'salchipapa') {
-            showToast("¡No! Eso es para Naruto (Sopa fea) 🍜");
+            showToast("¡No! Eso es para Naruto (y para nosotros) 🍜");
         } else if (val === 'tomie_food') {
             showToast("Tomie no comparte su comida rara... 🖤");
         } else {
@@ -460,32 +447,30 @@
         }
     }
 
-    /* --- Nivel 4: Rebus --- */
+    /* --- Nivel 4 --- */
     function check4() {
         let v = document.getElementById('ans-4').value.toLowerCase();
         if(v.replace(/\s/g, '').includes('metroymediodeamor')) {
             showToast("¡Sí! Mi medida favorita en el mundo. 📏❤️");
             setTimeout(() => go(5), 1500);
         } else {
-            showToast("Pista: Piensa en tu altura...");
+            showToast("Pista: Piensa en tu altura y súmale amor...");
         }
     }
 
-    /* --- Nivel 5: PUZZLE DIFÍCIL (4x4 = 16 piezas) --- */
+    /* --- Nivel 5: PUZZLE 4x4 (Sin Bugs) --- */
     let sel = null;
     function initPuz() {
         const b = document.getElementById('puzzle-board');
         b.innerHTML = '';
-        // Creamos un array de 0 a 15 y lo desordenamos
         let idxs = Array.from({length: 16}, (_, i) => i).sort(() => Math.random() - 0.5);
         
         idxs.forEach((id, i) => {
             let p = document.createElement('div');
             p.className = 'piece';
-            p.dataset.correct = id; // La parte de la imagen que ES realmente
+            p.dataset.correct = id; 
             
-            // Cálculo para 4x4: Cada pieza es 1/4 (25%), pero el background-position
-            // usa porcentajes relativos: 0%, 33.33%, 66.66%, 100%
+            // Grid 4x4
             let x = (id % 4) * (100 / 3);
             let y = Math.floor(id / 4) * (100 / 3);
             p.style.backgroundPosition = `${x}% ${y}%`;
@@ -495,7 +480,6 @@
                     sel = p;
                     p.classList.add('selected');
                 } else {
-                    // Intercambio
                     let tBg = p.style.backgroundPosition;
                     let tCorr = p.dataset.correct;
                     p.style.backgroundPosition = sel.style.backgroundPosition;
@@ -514,40 +498,19 @@
     function checkWin() {
         let ps = document.querySelectorAll('.piece');
         let win = true;
-        // Comprobamos si la pieza 'i' contiene la parte 'i' de la imagen
         ps.forEach((p, i) => {
             if(parseInt(p.dataset.correct) !== i) win = false;
         });
         if(win) {
             document.getElementById('btn-puz').classList.remove('hidden');
             showToast("¡Puzzle completado! ¡Qué pro! 🥳");
-            // Embellecer el resultado
             document.getElementById('puzzle-board').style.gap = "0";
             document.getElementById('puzzle-board').style.border = "4px solid var(--cute-blue)";
             ps.forEach(p => { p.style.border = "none"; p.style.borderRadius = "0"; });
         }
     }
 
-    // Ayuda visual cute
-    function showHint() {
-        document.querySelectorAll('.piece').forEach((p, i) => {
-            p.dataset.tempPos = p.style.backgroundPosition;
-            let x = (i % 4) * (100 / 3);
-            let y = Math.floor(i / 4) * (100 / 3);
-            p.style.backgroundPosition = `${x}% ${y}%`;
-            p.style.opacity = "0.6";
-            p.style.filter = "grayscale(50%)";
-        });
-    }
-    function hideHint() {
-        document.querySelectorAll('.piece').forEach(p => {
-            if(p.dataset.tempPos) p.style.backgroundPosition = p.dataset.tempPos;
-            p.style.opacity = "1";
-            p.style.filter = "none";
-        });
-    }
-
-    /* --- Nivel 6: Audio Directo y Lógica --- */
+    /* --- Nivel 6: Audio --- */
     let audioPlayed = false;
     function playAudio() { 
         let a = document.getElementById('player');
